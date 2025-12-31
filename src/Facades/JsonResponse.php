@@ -6,19 +6,19 @@ use Illuminate\Support\Facades\Facade;
 
 
 /**
- * @method static \Hyder\JsonResponse\Services\JsonResponseService success(string $message = "Request completed successfully!")
- * @method static \Hyder\JsonResponse\Services\JsonResponseService created(string $message = "Data created successfully!", array $data = [])
- * @method static \Hyder\JsonResponse\Services\JsonResponseService updated(string $message = "Data updated successfully!", array $data = [])
- * @method static \Hyder\JsonResponse\Services\JsonResponseService withData(array|object $data, string $message = "Data fetched successfully!")
- * @method static \Hyder\JsonResponse\Services\JsonResponseService badRequest(string $message = "Bad request!")
- * @method static \Hyder\JsonResponse\Services\JsonResponseService unauthenticated(string $message = 'Unauthenticated!')
- * @method static \Hyder\JsonResponse\Services\JsonResponseService invalidRequest(string $message = 'Invalid request!')
- * @method static \Hyder\JsonResponse\Services\JsonResponseService validationError(string $message = 'Required field is missing!')
- * @method static \Hyder\JsonResponse\Services\JsonResponseService notFound(string $message = 'Not found!')
- * @method static \Hyder\JsonResponse\Services\JsonResponseService internalError(string $message = 'Internal server error!')
- * @method static \Hyder\JsonResponse\Services\JsonResponseService error(string|array $message = 'Something went wrong!', int $statusCode = 500)
- * @method static \Hyder\JsonResponse\Services\JsonResponseService statusCode(int $statusCode)
- * @method static \Hyder\JsonResponse\Services\JsonResponseService withHeader(array $header)
+ * @method static \Illuminate\Http\JsonResponse success(string $message = "Request completed successfully!")
+ * @method static \Illuminate\Http\JsonResponse created(string $message = "Data created successfully!", array $data = [])
+ * @method static \Illuminate\Http\JsonResponse updated(string $message = "Data updated successfully!", array $data = [])
+ * @method static \Illuminate\Http\JsonResponse data(array|object $data, string $message = "Data fetched successfully!")
+ * @method static \Illuminate\Http\JsonResponse badRequest(string $message = "Bad request!")
+ * @method static \Illuminate\Http\JsonResponse unauthenticated(string $message = 'Unauthenticated!')
+ * @method static \Illuminate\Http\JsonResponse invalidRequest(string $message = 'Invalid request!')
+ * @method static \Illuminate\Http\JsonResponse validationError(string $message = 'Required field is missing!')
+ * @method static \Illuminate\Http\JsonResponse notFound(string $message = 'Not found!')
+ * @method static \Illuminate\Http\JsonResponse internalError(string $message = 'Internal server error!')
+ * @method static \Illuminate\Http\JsonResponse error(string|array $message = 'Something went wrong!', int $statusCode = 500)
+ * @method static \Illuminate\Http\JsonResponse statusCode(int $statusCode)
+ * @method static \Illuminate\Http\JsonResponse withHeader(array $header)
  */
 
 
