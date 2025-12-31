@@ -39,7 +39,7 @@ class JsonResponseService
     /**
      * Build the final JSON response.
      */
-    private function buildResponse(bool $success, string $message, array|object|null $data = null): JsonResponse
+    private function buildResponse(bool $success, string|array $message, array|object|null $data = null): JsonResponse
     {
         $response = [
             'success' => $success,
@@ -109,7 +109,7 @@ class JsonResponseService
         return $this->statusCode(Response::HTTP_INTERNAL_SERVER_ERROR)->buildResponse(false, $message);
     }
 
-    public function error(string $message = 'Something went wrong!', int $statusCode = Response::HTTP_INTERNAL_SERVER_ERROR): JsonResponse
+    public function error(string|array $message = 'Something went wrong!', int $statusCode = Response::HTTP_INTERNAL_SERVER_ERROR): JsonResponse
     {
         return $this->httpStatusCode !== Response::HTTP_OK
             ? $this->buildResponse(false, $message)
