@@ -7,11 +7,13 @@ use Illuminate\Http\Response;
 
 class JsonResponseService
 {
-    private int $httpStatusCode = Response::HTTP_OK;
-
-    private array $headers = [
+    private const DEFAULT_HEADERS = [
         'Content-Type' => 'application/json'
     ];
+
+    private int $httpStatusCode = Response::HTTP_OK;
+
+    private array $headers = self::DEFAULT_HEADERS;
 
     /**
      * Set the status code for the response.
@@ -31,9 +33,21 @@ class JsonResponseService
         return $this;
     }
 
+    /**
+     * Send the given payload as-is (no envelope).
+     *
+     * The status code and headers set before this call apply to this response
+     * only; they are reset afterwards because the facade caches the resolved
+     * service instance and would otherwise leak them into the next response.
+     */
     public function response(array|object $data): JsonResponse
     {
-        return response()->json($data, $this->httpStatusCode, $this->headers);
+        $response = response()->json($data, $this->httpStatusCode, $this->headers);
+
+        $this->httpStatusCode = Response::HTTP_OK;
+        $this->headers = self::DEFAULT_HEADERS;
+
+        return $response;
     }
 
     /**
@@ -59,6 +73,11 @@ class JsonResponseService
         return $this->httpStatusCode !== Response::HTTP_OK
             ? $this->buildResponse(true, $message)
             : $this->statusCode(Response::HTTP_OK)->buildResponse(true, $message);
+    }
+
+    public function accepted(string $message = 'Request accepted!', array|object|null $data = null): JsonResponse
+    {
+        return $this->statusCode(Response::HTTP_ACCEPTED)->buildResponse(true, $message, $data);
     }
 
     public function created(string $message = 'Data created successfully!', array|object $data = []): JsonResponse
@@ -114,5 +133,30 @@ class JsonResponseService
         return $this->httpStatusCode !== Response::HTTP_OK
             ? $this->buildResponse(false, $message)
             : $this->statusCode($statusCode)->buildResponse(false, $message);
+    }
+
+    /**
+     * Structured error response: {success:false, message, error:{code, details?}}.
+     *
+     * `code` is a stable machine-readable identifier clients can branch on;
+     * `details` carries extra context such as per-field validation messages.
+     */
+    public function fail(
+        string $code,
+        string|array $message = 'Something went wrong!',
+        int $statusCode = Response::HTTP_BAD_REQUEST,
+        ?array $details = null
+    ): JsonResponse {
+        $error = ['code' => $code];
+
+        if (!is_null($details)) {
+            $error['details'] = $details;
+        }
+
+        return $this->statusCode($statusCode)->response([
+            'success' => false,
+            'message' => $message,
+            'error' => $error,
+        ]);
     }
 }

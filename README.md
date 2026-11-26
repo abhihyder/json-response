@@ -81,6 +81,8 @@ Returns a response with a 200 OK status code, a success message, and optional da
 Returns a response with a 200 OK status code and a success message.
 4. `data($data, $message = "Data fetched successfully!")`   
 Returns a response with a 200 OK status code, a success message, and the provided data.
+5. `accepted($message = "Request accepted!", $data = null)`   
+Returns a response with a 202 Accepted status code, a success message, and optional data (for work that continues in the background).
 
 ### Method Chaining
 
@@ -136,6 +138,33 @@ Returns a response with the specified status code and error message.
 Please note that you can provide a custom error message for each error response if needed.
 
 Feel free to adjust the method names and default error messages to better suit your application's needs.
+
+8. `fail(string $code, $message = 'Something went wrong!', int $statusCode = 400, ?array $details = null)`   
+Returns a structured error for API clients that branch on a stable machine-readable `code` (and optional per-field `details`). See *Structured error* below.
+
+### Structured error
+
+```php
+return JsonResponse::fail('validation_error', 'Validation failed', 422, ['email' => ['Enter a valid email address']]);
+// HTTP 422
+```
+
+```json
+{
+  "success": false,
+  "message": "Validation failed",
+  "error": {
+    "code": "validation_error",
+    "details": { "email": ["Enter a valid email address"] }
+  }
+}
+```
+
+`details` is omitted when `null`. Headers can be added first: `JsonResponse::withHeader(['Retry-After' => 30])->fail('rate_limited', 'Too many requests.', 429)`.
+
+### State is per response
+
+The status code and headers set with `statusCode()` / `withHeader()` apply to the next response only; they are reset after it is built, so a cached facade instance (long-running workers such as Octane) never leaks them into a later response.
 
 ### Chaining with error method
 

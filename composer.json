@@ -14,7 +14,7 @@
             "role": "Developer"
         }
     ],
-    "version": "3.0.3",
+    "version": "3.1.0",
     "license": "MIT",
     "require": {
         "php": "^7.3|^8.0"
